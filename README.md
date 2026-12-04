@@ -2,6 +2,8 @@
 
 > **Pertanyaan:** Apakah provinsi dengan IPM tinggi juga punya kemiskinan rendah dan upah minimum tinggi, dan provinsi mana yang menyimpang dari pola itu?
 
+**▶ [Buka dashboard interaktif](https://eda-ipm-kemiskinan-ump-w2n7afd2pueuwe3ewowz7f.streamlit.app/)**
+
 Analisis data eksploratif (EDA) dengan data BPS. Isinya: [notebook analisis](notebooks/analisis.ipynb) dan [dashboard Streamlit](app.py) interaktif.
 
 ## Temuan utama
