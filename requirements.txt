@@ -1,0 +1,8 @@
+pandas
+plotly
+kaleido
+streamlit
+jupyter
+nbconvert
+openpyxl
+pytest
