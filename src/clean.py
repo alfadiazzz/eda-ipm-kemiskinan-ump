@@ -130,7 +130,10 @@ def _baca_lebar(path: Path, kolom: str) -> pd.DataFrame:
 def _ihk(path: Path) -> pd.Series:
     """Inflasi bulanan m-to-m → indeks harga akhir tahun (Des 2012 = 100)."""
     df = pd.read_csv(path, sep=";", dtype=str).set_index("bulan")
-    faktor = (1 + df.apply(baca_angka) / 100).prod()
+    bulanan = df.apply(baca_angka)
+    if bulanan.isna().any().any():
+        raise ValueError(f"inflasi bulanan kosong: {bulanan.isna().stack()[lambda s: s].index.tolist()}")
+    faktor = (1 + bulanan / 100).prod()
     return (100 * faktor.cumprod()).rename(index=int)
 
 

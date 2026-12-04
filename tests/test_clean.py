@@ -102,3 +102,11 @@ def test_bangun_panel_data_asli():
     assert panel.miskin_pct.dropna().between(0, 60).all()
     # nilai kosong tetap NaN, bukan 0 dan bukan baris hilang
     assert (panel[["ipm", "miskin_pct", "ump", "garis_kemiskinan"]] != 0).all().all()
+
+
+def test_ihk_bulan_kosong_tidak_dianggap_nol(tmp_path):
+    from src.clean import _ihk
+    f = tmp_path / "inflasi.csv"
+    f.write_text("bulan;2023;2024\nJanuari;1,00;-\nFebruari;1,00;2,00\n")
+    with pytest.raises(ValueError):
+        _ihk(f)

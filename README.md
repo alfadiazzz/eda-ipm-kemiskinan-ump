@@ -8,7 +8,7 @@ Analisis data eksploratif (EDA) dengan data BPS. Isinya: [notebook analisis](not
 
 1. **IPM tinggi sejalan dengan kemiskinan rendah** (r = −0,68, tahun 2024). Penyimpangan terbesar ada di **DI Yogyakarta**. IPM-nya tertinggi kedua di Indonesia (81,6), tapi kemiskinannya 10,8%, padahal garis tren memperkirakan sekitar 2%. **Papua** juga tetap lebih miskin daripada yang diperkirakan dari IPM-nya yang sudah rendah.
 2. **IPM tidak sejalan dengan upah minimum relatif terhadap biaya hidup** (r = −0,07). Lima dari enam provinsi **Sulawesi** menetapkan UMP 6,2–7,5 kali garis kemiskinan. Angka itu melampaui DKI Jakarta (6,1×). Sebaliknya, **Jawa** punya rata-rata IPM tertinggi tetapi rasio UMP-nya terendah (4,3×).
-3. **UMP riil naik sekitar 40% selama 2015–2024**, tapi relatif terhadap garis kemiskinan, UMP **mencapai puncak pada 2020** (5,2×) lalu turun kembali ke level 2015 (4,6×).
+3. **UMP riil naik sekitar 40% selama 2015–2024**, tapi relatif terhadap garis kemiskinan, UMP **mencapai puncak pada 2020** (5,2×), lalu turun ke 4,6× pada 2024, sedikit di bawah level 2015 (4,7×).
 
 | | |
 |---|---|
@@ -32,6 +32,7 @@ Analisis data eksploratif (EDA) dengan data BPS. Isinya: [notebook analisis](not
 - Analisis ini korelasional, bukan sebab-akibat, dengan ukuran sampel kecil (n = 34).
 - **BPS tidak menerbitkan UMP 2017**, dan UMP 2016 untuk Jawa Tengah, DIY, dan Jawa Timur kosong. Sel-sel ini dibiarkan NaN. Nilai UMP Jawa Barat 2014–2016 di tabel BPS juga janggal.
 - Bobot penggabungan Papua memakai komposisi penduduk 2025 untuk semua tahun, karena BPS baru menerbitkan penduduk per provinsi pemekaran untuk tahun itu.
+- Karena penggabungan itu, garis kemiskinan Papua **naik semu 15% pada 2024** (median provinsi lain hanya 5,7%). Jadi penurunan rasio UMP Papua pada 2024 (dari 5,6× ke 5,1×) sebagian besar adalah efek metode, bukan perubahan nyata.
 - Indeks harga dihitung dari inflasi nasional bulanan, bukan IHK per provinsi.
 
 ## Cara menjalankan
@@ -40,7 +41,7 @@ Analisis data eksploratif (EDA) dengan data BPS. Isinya: [notebook analisis](not
 python -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 python -m src.clean          # data/raw → data/processed/panel.csv
-pytest                       # 28 tes
+pytest                       # 29 tes
 streamlit run app.py         # dashboard di http://localhost:8501
 ```
 
